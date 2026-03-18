@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Vision IT Solution</title>
+    <meta
+      name="description"
+      content="Smart Vision IT Solution IoT dashboard powered by ESP RainMaker for light and fan control."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero card">
+        <div>
+          <p class="eyebrow">ESP RainMaker Enabled IoT App</p>
+          <h1>Smart Vision IT Solution</h1>
+          <p class="hero-copy">
+            Manage connected lights and fan devices from one polished control panel backed by
+            an ESP RainMaker-ready API layer.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#controls">Open dashboard</a>
+            <a class="button secondary" href="#contact">Contact us</a>
+          </div>
+        </div>
+        <div class="status-panel">
+          <span class="status-chip live">RainMaker Cloud Ready</span>
+          <h2>Remote automation, scenes, and live device updates.</h2>
+          <p>
+            Built to connect your switch lights and fan controllers with ESP RainMaker services,
+            status sync, and command delivery.
+          </p>
+          <ul>
+            <li>Light switch controls with instant feedback</li>
+            <li>Fan on/off and speed regulation</li>
+            <li>Prepared for RainMaker authentication token usage</li>
+          </ul>
+        </div>
+      </header>
+
+      <main>
+        <section class="connection-grid">
+          <article class="card connection-card">
+            <div class="section-heading">
+              <p class="eyebrow">Backend</p>
+              <h2>ESP RainMaker Connection</h2>
+            </div>
+            <div class="connection-form">
+              <label>
+                RainMaker base URL
+                <input id="baseUrl" type="url" value="https://api.rainmaker.espressif.com" />
+              </label>
+              <label>
+                Access token
+                <input id="authToken" type="password" placeholder="Paste your ESP RainMaker token" />
+              </label>
+              <button id="connectBtn" class="button primary" type="button">Connect backend</button>
+            </div>
+            <p id="connectionMessage" class="helper-text">
+              Add your ESP RainMaker URL and token to send commands to devices.
+            </p>
+          </article>
+
+          <article class="card insights-card">
+            <div class="section-heading">
+              <p class="eyebrow">Highlights</p>
+              <h2>App Capabilities</h2>
+            </div>
+            <div class="stats-grid">
+              <div>
+                <strong>02</strong>
+                <span>Switch light controls</span>
+              </div>
+              <div>
+                <strong>01</strong>
+                <span>Fan controller with speed slider</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>Cloud-ready monitoring experience</span>
+              </div>
+              <div>
+                <strong>100%</strong>
+                <span>Branding customized for Smart Vision IT Solution</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="controls" class="controls-section">
+          <div class="section-heading">
+            <p class="eyebrow">Controls</p>
+            <h2>Rooms & Devices</h2>
+            <p>Tap the toggles below to switch lights and control the smart fan.</p>
+          </div>
+
+          <div class="device-grid">
+            <article class="card device-card">
+              <div class="device-meta">
+                <span class="device-icon">💡</span>
+                <div>
+                  <h3>Living Room Light</h3>
+                  <p>Device ID: <code>light-living-room</code></p>
+                </div>
+              </div>
+              <label class="switch-row">
+                <span>Power</span>
+                <input class="device-toggle" data-device-id="light-living-room" type="checkbox" />
+              </label>
+            </article>
+
+            <article class="card device-card">
+              <div class="device-meta">
+                <span class="device-icon">💡</span>
+                <div>
+                  <h3>Bedroom Light</h3>
+                  <p>Device ID: <code>light-bedroom</code></p>
+                </div>
+              </div>
+              <label class="switch-row">
+                <span>Power</span>
+                <input class="device-toggle" data-device-id="light-bedroom" type="checkbox" />
+              </label>
+            </article>
+
+            <article class="card device-card fan-card">
+              <div class="device-meta">
+                <span class="device-icon">🌀</span>
+                <div>
+                  <h3>Main Hall Fan</h3>
+                  <p>Device ID: <code>fan-main-hall</code></p>
+                </div>
+              </div>
+              <label class="switch-row">
+                <span>Power</span>
+                <input class="device-toggle" data-device-id="fan-main-hall" type="checkbox" />
+              </label>
+              <label class="range-row" for="fanSpeed">
+                <span>Fan speed</span>
+                <div>
+                  <input id="fanSpeed" type="range" min="1" max="5" value="3" />
+                  <strong id="fanSpeedValue">3</strong>
+                </div>
+              </label>
+            </article>
+          </div>
+        </section>
+
+        <section class="card activity-card">
+          <div class="section-heading">
+            <p class="eyebrow">Activity</p>
+            <h2>Recent Commands</h2>
+          </div>
+          <ul id="activityLog" class="activity-log">
+            <li>Dashboard initialized. Waiting for ESP RainMaker connection.</li>
+          </ul>
+        </section>
+
+        <section id="contact" class="card contact-card">
+          <div class="section-heading">
+            <p class="eyebrow">Contact</p>
+            <h2>Smart Vision IT Solution</h2>
+          </div>
+          <div class="contact-grid">
+            <a href="tel:9818429568">📞 9818429568</a>
+            <a href="mailto:svitsolution@outlook.com">✉️ svitsolution@outlook.com</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
